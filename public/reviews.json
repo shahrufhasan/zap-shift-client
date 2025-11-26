@@ -1,0 +1,98 @@
+[
+  {
+    "id": "5f47ac10b4f1c03e8c123456",
+    "user_email": "john.doe@example.com",
+    "userName": "John Doe",
+    "delivery_email": "delivery1@example.com",
+    "ratings": 4.5,
+    "review": "The delivery was smooth, and the staff were very polite. Everything arrived on time and in excellent condition. I am extremely satisfied with this service and would gladly recommend it to anyone seeking reliability.",
+    "parcel_id": "5f47ac10b4f1c03e8c654321",
+    "pick_up_email": "pickup1@example.com",
+    "user_photoURL": "https://randomuser.me/api/portraits/men/10.jpg",
+    "date": "2024-05-08T14:30:00.000Z"
+  },
+  {
+    "id": "5f47ac10b4f1c03e8c234567",
+    "user_email": "jane.smith@example.com",
+    "userName": "Jane Smith",
+    "delivery_email": "delivery2@example.com",
+    "ratings": 3.8,
+    "review": "Delivery took a bit longer than I expected, but overall, it was okay. The staff remained professional, and the parcel arrived safely. I feel the service could be improved, but it still met my needs.",
+    "parcel_id": "5f47ac10b4f1c03e8c765432",
+    "pick_up_email": "pickup2@example.com",
+    "user_photoURL": "https://randomuser.me/api/portraits/women/25.jpg",
+    "date": "2024-06-10T10:15:00.000Z"
+  },
+  {
+    "id": "5f47ac10b4f1c03e8c345678",
+    "user_email": "alex.brown@example.com",
+    "userName": "Alex Brown",
+    "delivery_email": "delivery3@example.com",
+    "ratings": 5.0,
+    "review": "Excellent service! The delivery was fast, secure, and handled very professionally. I could not be happier with the experience. Everything went smoothly from start to finish, and I would definitely use this service again.",
+    "parcel_id": "5f47ac10b4f1c03e8c876543",
+    "pick_up_email": "pickup3@example.com",
+    "user_photoURL": "https://randomuser.me/api/portraits/men/34.jpg",
+    "date": "2024-07-01T08:50:00.000Z"
+  },
+  {
+    "id": "5f47ac10b4f1c03e8c456789",
+    "user_email": "lisa.white@example.com",
+    "userName": "Lisa White",
+    "delivery_email": "delivery4@example.com",
+    "ratings": 4.2,
+    "review": "The service was very responsive and professional throughout the entire process. Communication was clear, and the parcel arrived on time. I am satisfied with the overall delivery experience and would recommend this service to friends.",
+    "parcel_id": "5f47ac10b4f1c03e8c987654",
+    "pick_up_email": "pickup4@example.com",
+    "user_photoURL": "https://randomuser.me/api/portraits/women/12.jpg",
+    "date": "2024-07-15T09:10:00.000Z"
+  },
+  {
+    "id": "5f47ac10b4f1c03e8c567890",
+    "user_email": "david.lee@example.com",
+    "userName": "David Lee",
+    "delivery_email": "delivery5@example.com",
+    "ratings": 2.9,
+    "review": "The delivery was late, and I received no updates regarding the parcel. This caused some inconvenience, and I was disappointed with the lack of communication. Overall, the experience did not meet my expectations for reliable service.",
+    "parcel_id": "5f47ac10b4f1c03e8c098765",
+    "pick_up_email": "pickup5@example.com",
+    "user_photoURL": "https://randomuser.me/api/portraits/men/19.jpg",
+    "date": "2024-08-02T16:45:00.000Z"
+  },
+  {
+    "id": "5f47ac10b4f1c03e8c678901",
+    "user_email": "nina.khan@example.com",
+    "userName": "Nina Khan",
+    "delivery_email": "delivery6@example.com",
+    "ratings": 4.9,
+    "review": "This was a superb experience! The delivery was prompt, and the staff were courteous and helpful. I am very satisfied with the service provided. I would highly recommend this company to anyone needing professional delivery.",
+    "parcel_id": "5f47ac10b4f1c03e8c109876",
+    "pick_up_email": "pickup6@example.com",
+    "user_photoURL": "https://randomuser.me/api/portraits/women/8.jpg",
+    "date": "2024-08-10T12:00:00.000Z"
+  },
+  {
+    "id": "5f47ac10b4f1c03e8c789012",
+    "user_email": "michael.jordan@example.com",
+    "userName": "Michael Jordan",
+    "delivery_email": "delivery7@example.com",
+    "ratings": 3.3,
+    "review": "The service was decent, but the packaging could have been better. The delivery arrived safely, and the staff were polite, yet improvements in how parcels are packaged would enhance the overall experience significantly for future customers.",
+    "parcel_id": "5f47ac10b4f1c03e8c210987",
+    "pick_up_email": "pickup7@example.com",
+    "user_photoURL": "https://randomuser.me/api/portraits/men/22.jpg",
+    "date": "2024-08-14T18:20:00.000Z"
+  },
+  {
+    "id": "5f47ac10b4f1c03e8c890123",
+    "user_email": "emma.watson@example.com",
+    "userName": "Emma Watson",
+    "delivery_email": "delivery8@example.com",
+    "ratings": 4.7,
+    "review": "The delivery service was fast, safe, and very friendly. The parcel arrived in perfect condition, and the staff handled everything professionally. I am very pleased with this service and would definitely recommend it to others.",
+    "parcel_id": "5f47ac10b4f1c03e8c321098",
+    "pick_up_email": "pickup8@example.com",
+    "user_photoURL": "https://randomuser.me/api/portraits/women/5.jpg",
+    "date": "2024-08-20T07:30:00.000Z"
+  }
+]
