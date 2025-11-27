@@ -2,14 +2,20 @@ import React from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useLoaderData } from "react-router";
 import Swal from "sweetalert2";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import useAuth from "../../Hooks/useAuth";
 
 const SendParcel = () => {
   const {
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    // formState: { errors },
   } = useForm();
+
+  const { user } = useAuth();
+
+  const axiosSecure = useAxiosSecure();
 
   const serviceCenter = useLoaderData();
   const regionsDuplicate = serviceCenter.map((c) => c.region);
@@ -45,6 +51,7 @@ const SendParcel = () => {
       }
     }
     console.log("cost", cost);
+    data.cost = cost;
 
     Swal.fire({
       title: "Agree with the cost?",
@@ -56,6 +63,9 @@ const SendParcel = () => {
       confirmButtonText: "Confirm Sending Parcel",
     }).then((result) => {
       if (result.isConfirmed) {
+        axiosSecure.post("/parcels", data).then((res) => {
+          console.log("after sending", res.data);
+        });
         Swal.fire({
           title: "Sent!",
           text: "Your parcel will be sent on time",
@@ -65,7 +75,7 @@ const SendParcel = () => {
     });
   };
   return (
-    <div className="max-w-7xl mx-auto">
+    <div className="max-w-7xl mx-auto p-6">
       <div className="py-16">
         <h2 className="text-5xl font-bold">Send A Parcel</h2>
         <div className="text-2xl font-bold">Enter your parcel details</div>
@@ -125,6 +135,7 @@ const SendParcel = () => {
               <input
                 type="text"
                 {...register("senderName")}
+                defaultValue={user?.displayName}
                 className="input w-full"
                 placeholder="Sender Name"
               />
@@ -136,6 +147,7 @@ const SendParcel = () => {
               <input
                 type="email"
                 {...register("senderEmail")}
+                defaultValue={user?.email}
                 className="input w-full"
                 placeholder="Sender Email"
               />
