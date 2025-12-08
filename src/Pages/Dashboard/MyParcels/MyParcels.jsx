@@ -24,10 +24,10 @@ const MyParcels = () => {
       parcelId: parcel._id,
       senderEmail: parcel.senderEmail,
       parcelName: parcel.parcelName,
+      trackingId: parcel.trackingId,
     };
     const res = await axiosSecure.post("payment-checkout-session", paymentInfo);
-    console.log(res.data.url);
-    window.location.href = res.data.url;
+    window.location.assign(res.data.url);
   };
 
   const handleParcelDelete = (id) => {
@@ -56,11 +56,12 @@ const MyParcels = () => {
       }
     });
   };
+  console.log({ parcels });
   return (
     <div className="">
-      <h1 className="font-semibold px-6 py-2">
+      <h2 className="font-semibold px-6 py-2">
         All My Parcels : {parcels.length}
-      </h1>
+      </h2>
       <div className="overflow-x-auto">
         <table className="table table-zebra">
           {/* head */}
@@ -70,6 +71,7 @@ const MyParcels = () => {
               <th>Name</th>
               <th>Cost</th>
               <th>Payment Status</th>
+              <th>Tracking ID</th>
               <th>Delivery Status</th>
               <th>Actions</th>
             </tr>
@@ -94,6 +96,11 @@ const MyParcels = () => {
                       Procced To Payment
                     </button>
                   )}
+                </td>
+                <td>
+                  <Link to={`/parcel-track/${parcel.trackingId}`}>
+                    {parcel.trackingId}
+                  </Link>
                 </td>
                 <td>{parcel.deliveryStatus}</td>
                 <td>

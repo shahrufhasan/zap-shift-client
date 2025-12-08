@@ -2,9 +2,11 @@ import React from "react";
 import useAuth from "../../../Hooks/useAuth";
 import Swal from "sweetalert2";
 import { useLocation, useNavigate } from "react-router";
+import useAxiosSecure from "../../../Hooks/useAxiosSecure";
 
 const SocialLogin = () => {
   const { signInGoogle } = useAuth();
+  const axiosSecure = useAxiosSecure();
   const location = useLocation();
   const navigate = useNavigate();
   const hangleGoogleLogin = () => {
@@ -19,7 +21,16 @@ const SocialLogin = () => {
           showConfirmButton: false,
           position: "top-end",
         });
-        navigate(location.state || "/");
+
+        const userInfo = {
+          email: result.user.email,
+          displayName: result.user.displayName,
+          photoURL: result.user.photoURL,
+        };
+        axiosSecure.post("/users", userInfo).then((res) => {
+          console.log("user data has been restored", res.data);
+          navigate(location.state || "/");
+        });
       })
       .catch((errors) => {
         console.log(errors);

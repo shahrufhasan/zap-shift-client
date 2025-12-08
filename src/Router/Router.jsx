@@ -13,6 +13,15 @@ import MyParcels from "../Pages/Dashboard/MyParcels/MyParcels";
 import Payment from "../Pages/Dashboard/Payment/Payment";
 import PaymentSuccess from "../Pages/Dashboard/Payment/PaymentSuccess";
 import PaymentCanceled from "../Pages/Dashboard/Payment/PaymentCanceled";
+import PaymentHistory from "../Pages/Dashboard/PaymentHistory/PaymentHistory";
+import ApproveRiders from "../Pages/Dashboard/ApproveRiders/ApproveRiders";
+import UsersManagement from "../Pages/Dashboard/UsersManagement/UsersManagement";
+import AdminRoute from "./AdminRoute";
+import AssigRiders from "../Pages/Dashboard/AssignRiders/AssigRiders";
+import AssignDeliveries from "../Pages/Dashboard/AssignedDeliveries/AssignDeliveries";
+import RiderRoute from "./RiderRoute";
+import CompletedDeliveries from "../Pages/Dashboard/CompletedDeliveries/CompletedDeliveries";
+import ParcelTrack from "../Pages/ParcelTrack/ParcelTrack";
 
 export const router = createBrowserRouter([
   {
@@ -29,7 +38,12 @@ export const router = createBrowserRouter([
         Component: Coverage,
       },
       {
+        path: "/parcel-track/:trackingId",
+        Component: ParcelTrack,
+      },
+      {
         path: "/rider",
+        loader: () => fetch("/serviceCenters.json").then((res) => res.json()),
         element: (
           <PrivateRoute>
             <Rider></Rider>
@@ -82,8 +96,57 @@ export const router = createBrowserRouter([
         element: <PaymentSuccess></PaymentSuccess>,
       },
       {
+        path: "payment-history",
+        element: <PaymentHistory></PaymentHistory>,
+      },
+      {
         path: "payment-canceled",
         element: <PaymentCanceled></PaymentCanceled>,
+      },
+
+      // rider only routes
+      {
+        path: "assigned-deliveries",
+        element: (
+          <RiderRoute>
+            <AssignDeliveries></AssignDeliveries>
+          </RiderRoute>
+        ),
+      },
+      {
+        path: "completed-deliveries",
+        element: (
+          <RiderRoute>
+            <CompletedDeliveries></CompletedDeliveries>
+          </RiderRoute>
+        ),
+      },
+
+      // admin only routes
+      {
+        path: "approve-riders",
+
+        element: (
+          <AdminRoute>
+            <ApproveRiders></ApproveRiders>
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "users-management",
+        element: (
+          <AdminRoute>
+            <UsersManagement></UsersManagement>
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "assign-riders",
+        element: (
+          <AdminRoute>
+            <AssigRiders></AssigRiders>
+          </AdminRoute>
+        ),
       },
     ],
   },

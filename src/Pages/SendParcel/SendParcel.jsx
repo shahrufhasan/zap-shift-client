@@ -1,6 +1,6 @@
 import React from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import useAuth from "../../Hooks/useAuth";
@@ -14,6 +14,8 @@ const SendParcel = () => {
   } = useForm();
 
   const { user } = useAuth();
+
+  const navigate = useNavigate();
 
   const axiosSecure = useAxiosSecure();
 
@@ -60,17 +62,26 @@ const SendParcel = () => {
       showCancelButton: true,
       confirmButtonColor: "#B7D65C",
       cancelButtonColor: "#d33",
-      confirmButtonText: "Confirm Sending Parcel",
+      confirmButtonText: "Confirm & Continue To Payment",
     }).then((result) => {
       if (result.isConfirmed) {
         axiosSecure.post("/parcels", data).then((res) => {
-          console.log("after sending", res.data);
+          if (res.data.insertedId) {
+            navigate("/dashboard/my-parcels");
+            Swal.fire({
+              position: "top-end",
+              icon: "success",
+              title: "Parcel has created and redirecting to payment",
+              showConfirmButton: false,
+              timer: 3500,
+            });
+          }
         });
-        Swal.fire({
-          title: "Sent!",
-          text: "Your parcel will be sent on time",
-          icon: "success",
-        });
+        // Swal.fire({
+        //   title: "Sent!",
+        //   text: "Your parcel will be sent on time",
+        //   icon: "success",
+        // });
       }
     });
   };

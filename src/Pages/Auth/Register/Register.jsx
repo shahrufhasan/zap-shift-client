@@ -5,22 +5,22 @@ import { Link, useLocation } from "react-router";
 import SocialLogin from "../SocialLogin/SocialLogin";
 import Swal from "sweetalert2";
 import axios from "axios";
+import useAxiosSecure from "../../../Hooks/useAxiosSecure";
 
 const Register = () => {
   const { registerUser, updateUser } = useAuth();
   const location = useLocation();
   const navigate = useLocation();
+  const axiosSecure = useAxiosSecure();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
   const handleRegistration = (data) => {
-    console.log(data);
     const profileImage = data.photo[0];
     registerUser(data.email, data.password)
-      .then((result) => {
-        console.log(result);
+      .then(() => {
         // store the image and get the photo URL
         const formData = new FormData();
         formData.append("image", profileImage);
@@ -30,11 +30,23 @@ const Register = () => {
           import.meta.env.VITE_image_host_key
         }`;
         axios.post(image_API_URL, formData).then((res) => {
-          console.log("after upload", res.data.data.url);
+          const photoURL = res.data.data.url;
           const userProfile = {
-            dislayName: data.name,
-            photoURL: res.data.data.url,
+            displayName: data.name,
+            photoURL: photoURL,
           };
+          // create user in the database
+          const userInfo = {
+            email: data.email,
+            displayName: data.name,
+            photoURL: photoURL,
+          };
+          axiosSecure.post("/users", userInfo).then((res) => {
+            if (res.data.insertedId) {
+              navigate(location.state || "/");
+              console.log("user created in the databas");
+            }
+          });
           // update the profile in the firebase
 
           updateUser(userProfile)

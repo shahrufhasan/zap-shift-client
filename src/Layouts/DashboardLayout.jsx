@@ -1,8 +1,14 @@
 import React from "react";
-import { CiDeliveryTruck } from "react-icons/ci";
+import { CiCreditCard2, CiDeliveryTruck, CiUser } from "react-icons/ci";
+import { TbMotorbike } from "react-icons/tb";
 import { Link, NavLink, Outlet } from "react-router";
+import useRole from "../Hooks/useRole";
+import { MdOutlineAssignmentInd, MdTaskAlt } from "react-icons/md";
+import { FaTasks } from "react-icons/fa";
 
 const DashboardLayout = () => {
+  const { role } = useRole();
+
   return (
     <div className="drawer lg:drawer-open max-w-7xl">
       <input id="my-drawer-4" type="checkbox" className="drawer-toggle" />
@@ -69,6 +75,7 @@ const DashboardLayout = () => {
                 <span className="is-drawer-close:hidden">Homepage</span>
               </Link>
             </li>
+
             {/* our dashboard links */}
 
             <li>
@@ -81,6 +88,94 @@ const DashboardLayout = () => {
                 <span className="is-drawer-close:hidden"> My Parcels</span>
               </NavLink>
             </li>
+            <li>
+              <NavLink
+                className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                data-tip="Payment History"
+                to="/dashboard/payment-history"
+              >
+                <CiCreditCard2 size={20} />
+                <span className="is-drawer-close:hidden"> Payment History</span>
+              </NavLink>
+            </li>
+            {/* rider routes */}
+            {/* rider routes */}
+            {/* rider routes */}
+            {/* rider routes */}
+            {/* rider routes */}
+            {role === "rider" && (
+              <>
+                <li>
+                  <NavLink
+                    className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                    data-tip="Assigned Deliveries"
+                    to="/dashboard/assigned-deliveries"
+                  >
+                    <FaTasks size={20} />
+                    <span className="is-drawer-close:hidden">
+                      Assigned Deliveries
+                    </span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                    data-tip="Completed Deliveries"
+                    to="/dashboard/completed-deliveries"
+                  >
+                    <MdTaskAlt size={20} />
+                    <span className="is-drawer-close:hidden">
+                      Completed Deliveries
+                    </span>
+                  </NavLink>
+                </li>
+              </>
+            )}
+
+            {/* Admin only routes  */}
+            {/* Admin only routes  */}
+            {/* Admin only routes  */}
+            {/* Admin only routes  */}
+            {role === "admin" && (
+              <>
+                <li>
+                  <NavLink
+                    className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                    data-tip="Approve Rider"
+                    to="/dashboard/approve-riders"
+                  >
+                    <TbMotorbike size={20} />
+                    <span className="is-drawer-close:hidden">
+                      Approve Riders
+                    </span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                    data-tip="Users Management"
+                    to="/dashboard/users-management"
+                  >
+                    <CiUser size={20} />
+                    <span className="is-drawer-close:hidden">
+                      Users Management
+                    </span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                    data-tip="Assign Riders"
+                    to="/dashboard/assign-riders"
+                  >
+                    <MdOutlineAssignmentInd size={20} />
+                    <span className="is-drawer-close:hidden">
+                      Assign Riders
+                    </span>
+                  </NavLink>
+                </li>
+              </>
+            )}
 
             {/* List item */}
             <li>
